@@ -1,0 +1,24 @@
+digraph DER {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.8, splines=polyline, label="BIBLIOTECA DIGITAL  |  DIAGRAMA ENTIDADE–RELACIONAMENTO\nPK = chave primária    FK = chave estrangeira    UQ = chave única", labelloc=t, fontsize=20, fontname="DejaVu Sans", fontcolor="#18324A"];
+  node [shape=record, style="filled", fillcolor="#EFF5F9", color="#48718B", fontname="DejaVu Sans", fontsize=11, margin="0.13,0.08"];
+  edge [color="#55748A", fontname="DejaVu Sans", fontsize=10, dir=both, arrowtail=teetee, arrowhead=crowodot];
+  categoria [label="{CATEGORIA|PK id\lnome UQ\l}"];
+  editora [label="{EDITORA|PK id\lnome UQ\l}"];
+  autor [label="{AUTOR|PK id\lnome\lpais\l}"];
+  livro [label="{LIVRO|PK id\lFK categoria_id\lFK editora_id\lisbn UQ\ltitulo\lano_publicacao\l}"];
+  la [label="{LIVRO_AUTOR|PK/FK livro_id\lPK/FK autor_id\lordem\lpapel\l}", fillcolor="#DDEDE5"];
+  exemplar [label="{EXEMPLAR|PK id\lFK livro_id\ltombo UQ\lestado\l}"];
+  leitor [label="{LEITOR|PK id\lnome\lemail UQ\lcidade\lativo\lcriado_em\l}"];
+  emp [label="{EMPRESTIMO|PK id\lFK exemplar_id\lFK leitor_id\ldata_emprestimo\ldata_prevista\ldata_devolucao\lvalor_multa\lexemplar_aberto UQ (calculado)\l}",fillcolor="#DDEDE5"];
+  audit [label="{AUDITORIA_EMPRESTIMO|PK id\lFK emprestimo_id\levento\locorrido_em\lusuario_sql\l}"];
+  categoria -> livro [label=" 1 : 0..N "];
+  editora -> livro [label=" 1 : 0..N "];
+  livro -> la [label=" 1 : 0..N "];
+  autor -> la [label=" 1 : 0..N "];
+  livro -> exemplar [label=" 1 : 0..N "];
+  exemplar -> emp [label=" 1 : 0..N "];
+  leitor -> emp [label=" 1 : 0..N "];
+  emp -> audit [label=" 1 : 0..N "];
+  {rank=same; categoria; editora; autor}
+  {rank=same; exemplar; leitor; la}
+}
